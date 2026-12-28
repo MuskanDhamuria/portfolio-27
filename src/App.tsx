@@ -84,7 +84,7 @@ const DeskDraggable: React.FC<DeskDraggableProps> = ({
         scale: 1.05,
         rotate: baseRotate + dragRotate,
         zIndex: 60,
-        filter: 'drop-shadow(0 28px 40px rgba(0,0,0,0.62))',
+        filter: 'drop-shadow(5px 8px 7px rgba(14,11,10,0.38))',
       }}
       className={`${className} ${disabled ? '' : 'cursor-grab active:cursor-grabbing'}`}
       style={{ rotate: baseRotate, ...style }}
@@ -287,23 +287,23 @@ export function App() {
         style={{
           width: 1180,
           height: 700,
-          perspective: 1800,
+          perspective: 3000,
         }}
         animate={{
           scale: stageScale,
-          rotateX: focus === 'desk' ? 4 - mouseTilt.y * 1.2 : 0,
-          rotateY: focus === 'desk' ? mouseTilt.x * 1.5 : 0,
+          rotateX: focus === 'desk' ? 3 - mouseTilt.y * 0.55 : 0,
+          rotateY: focus === 'desk' ? mouseTilt.x * 0.65 : 0,
         }}
         transition={{ type: 'spring', stiffness: 120, damping: 20 }}
       >
         {/* LEFT: UNIFIED DRAGGABLE CLOSED-LOOP LANYARD + KITTY CHARM + ID BADGE */}
         <DeskDraggable
-          className="absolute top-[266px] left-[36px] z-30"
-          baseRotate={-8}
+          className="absolute top-[299px] left-[63px] z-30"
+          baseRotate={-16}
           dragRotate={4}
         >
           <motion.div
-            whileHover={{ scale: 1.03, y: -4 }}
+            whileHover={{ scale: 1.008, y: -1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           >
             <IdBadge
@@ -404,7 +404,7 @@ export function App() {
             {focus === 'badge' && (
               <motion.div
                 initial={{ scale: 0.72, y: 40, rotate: -8 }}
-                animate={{ scale: 1.7, y: 0, rotate: 0 }}
+                animate={{ scale: Math.min(1.85, Math.max(1, stageScale * 3.7)), y: 0, rotate: -8 }}
                 exit={{ scale: 0.72, y: 30, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 220, damping: 22 }}
                 onClick={(e) => e.stopPropagation()}

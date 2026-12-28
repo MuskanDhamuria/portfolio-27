@@ -20,7 +20,7 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
 
   return (
     <div
-      className="relative cursor-pointer select-none"
+      className={`relative cursor-pointer select-none ${isFocused ? 'badge-inspection' : ''}`}
       style={{ perspective: 1200, width: 264, height: 184 }}
       onClick={(e) => {
         e.stopPropagation();
@@ -31,8 +31,12 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
       aria-label={isFocused ? 'Flip ID card' : 'Inspect ID card'}
     >
       {showAttachments && (
-        <img className="badge-lanyard-photo" src={import.meta.env.BASE_URL + 'lanyard.png'}
-          alt="" draggable={false} />
+        <>
+          <img className="badge-lanyard-photo" src={import.meta.env.BASE_URL + 'lanyard-repaired.png'}
+            alt="" draggable={false} />
+          <img className="badge-lanyard-photo badge-keychain-overlay"
+            src={import.meta.env.BASE_URL + 'lanyard-repaired.png'} alt="" draggable={false} />
+        </>
       )}
 
       {/* 3D flipping card wrapper */}
@@ -43,7 +47,7 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
       >
         {/* FRONT SIDE — Matte black & hot-pink cyber-kawaii pass inside clear vinyl sleeve */}
         <div
-          className="absolute inset-0 backface-hidden rounded-[12px] p-[8px] pt-[24px] overflow-hidden"
+          className="badge-sleeve absolute inset-0 backface-hidden rounded-[12px] p-[8px] pt-[24px] overflow-hidden"
           style={{
             background:
               'linear-gradient(155deg, rgba(255,255,255,0.24) 0%, rgba(220,225,232,0.14) 55%, rgba(255,255,255,0.22) 100%)',
@@ -54,11 +58,16 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
           }}
         >
           {/* Clear vinyl top header bar with hole & slot */}
-          <div className="absolute top-[5px] inset-x-[12px] flex items-center justify-between pointer-events-none">
-            <div className="w-[8px] h-[8px] rounded-full bg-[#2a2726]/55 border border-white/40" />
-            <div className="w-[34px] h-[9px] rounded-full bg-[#2a2726]/55 border border-white/45" />
-            <div className="w-[8px]" />
-          </div>
+          {showAttachments ? (
+            <span className="badge-slot badge-fastener-hole" aria-hidden="true" />
+          ) : (
+            <div className="absolute top-[5px] inset-x-[12px] flex items-center justify-between pointer-events-none">
+              <div className="w-[8px] h-[8px] rounded-full bg-[#2a2726]/55 border border-white/40" />
+              <div className="badge-slot w-[34px] h-[9px] rounded-full border border-white/45" />
+              <div className="w-[8px]" />
+            </div>
+          )}
+          {isFocused && <span className="badge-inspection-clasp" aria-hidden="true" />}
           <div className="absolute top-[19px] inset-x-[6px] h-[1px] bg-white/35 pointer-events-none" />
 
           {/* Matte Black & Hot-Pink ID Card */}
@@ -113,7 +122,7 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
               <div className="flex-1 min-w-0 flex flex-col justify-between">
                 <div className="flex items-center justify-between gap-1">
                   <span
-                    className="font-mono-tech font-black text-[15px] leading-none tracking-tight text-[#f472a4] truncate"
+                    className="badge-wordmark font-mono-tech font-black text-[15px] leading-none tracking-tight text-[#ff9abd] truncate"
                     style={{ textShadow: '0 0 8px rgba(244,114,164,0.35)' }}
                   >
                     {profile.orgTitle}
@@ -191,7 +200,7 @@ export const IdBadge: React.FC<IdBadgeProps> = ({
 
         {/* BACK SIDE — Matching matte black & hot-pink aesthetic */}
         <div
-          className="absolute inset-0 backface-hidden rounded-[12px] p-[8px] pt-[24px] overflow-hidden"
+          className="badge-sleeve absolute inset-0 backface-hidden rounded-[12px] p-[8px] pt-[24px] overflow-hidden"
           style={{
             transform: 'rotateY(180deg)',
             background:

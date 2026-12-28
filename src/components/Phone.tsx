@@ -59,7 +59,7 @@ export const Phone: React.FC<PhoneProps> = ({ isFocused, onClick }) => {
         e.stopPropagation();
         if (!isFocused) onClick();
       }}
-      whileHover={isFocused ? undefined : { y: -6, scale: 1.03 }}
+      whileHover={isFocused ? undefined : { y: -1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
       className={`relative select-none ${isFocused ? 'cursor-default' : 'cursor-pointer'}`}
       style={{ width: isFocused ? 268 : 138, height: isFocused ? 536 : 272 }}
