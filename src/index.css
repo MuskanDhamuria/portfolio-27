@@ -45,10 +45,33 @@
 /* Desk surface: authentic fine-grain matte charcoal desk mat with warm directional sunlight from top-left */
 .desk-surface {
   background-color: #2c2a29;
-  background-image: url('/desk-matte-charcoal.png');
+  background-image:
+    radial-gradient(ellipse at 15% 4%, #ffedd31c 0%, #fff0d507 48%, #15131532 100%),
+    url('/desk-matte-charcoal.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+.desk-laptop-rest,.desk-folder-rest { isolation: isolate; }
+.desk-laptop-rest::before,.desk-folder-rest::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.desk-laptop-rest::before {
+  inset: 3px 3px 1px;
+  border-radius: 17px;
+  background: #353234;
+  transform: translate(2px, 5px);
+  box-shadow: 1px 2px 1px #0e0c0ded, 7px 12px 7px #161113a8, 15px 21px 17px #0e0a0b50;
+}
+.desk-folder-rest::before {
+  inset: 7% 2% 2%;
+  border-radius: 5px;
+  background: #c8909d;
+  box-shadow: 1px 3px 0 #ad7684, 1px 4px 1px #dfacb3, 3px 6px 3px #1f1118b0,
+    8px 12px 8px #1a111687;
 }
 
 .desk-laptop-photo,.folder-cover-photo {
@@ -68,14 +91,14 @@
   height: 196px;
   object-fit: contain;
   pointer-events: none;
-  filter: saturate(.9) drop-shadow(1px 2px 1px #120d0ab0) drop-shadow(5px 7px 6px #130e0b63);
+  filter: saturate(.93) drop-shadow(1px 2px 1px #120d0ad9) drop-shadow(9px 15px 8px #130e0b91);
 }
 .desk-phone-photo {
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  filter: brightness(.88) drop-shadow(1px 2px 1px #1d1119b3) drop-shadow(3px 4px 3px #1d111952);
+  filter: brightness(.88) drop-shadow(1px 2px 1px #1d1119dc) drop-shadow(5px 8px 5px #1d111980);
 }
 .tools-paper-photo {
   position: absolute;

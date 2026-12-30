@@ -34,19 +34,19 @@ export const PortfolioFolder: React.FC<PortfolioFolderProps> = ({
         className="absolute -top-[34px] left-[28px] right-[48px] flex items-end gap-2 z-10 pointer-events-none"
       >
         <div
-          className="h-[46px] flex-1 rounded-t-[10px] paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
+          className="h-[46px] flex-1 torn-paper paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
           style={{ backgroundColor: '#91a8ce', transform: 'rotate(-2.7deg)' }}
         >
           <span className="font-hand text-[16px] font-bold text-[#18293d]">experience</span>
         </div>
         <div
-          className="h-[52px] flex-[1.15] rounded-t-[10px] paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
+          className="h-[52px] flex-[1.15] torn-paper paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
           style={{ backgroundColor: '#d49a68', transform: 'rotate(1.2deg)' }}
         >
           <span className="font-hand text-[16px] font-bold text-[#382312]">organizations</span>
         </div>
         <div
-          className="h-[54px] flex-[1.25] rounded-t-[10px] paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
+          className="h-[54px] flex-[1.25] torn-paper paper-grain px-3 pt-1.5 shadow-sm border border-black/10"
           style={{ backgroundColor: '#e5c76b', transform: 'rotate(-.7deg)' }}
         >
           <span className="font-hand text-[15px] font-bold text-[#382f0a]">
@@ -82,7 +82,7 @@ export const PortfolioFolder: React.FC<PortfolioFolderProps> = ({
         className="absolute inset-0 z-20 cursor-inherit text-left origin-bottom"
         aria-label="Open portfolio folder"
       >
-        <img className="folder-cover-photo" src={import.meta.env.BASE_URL + 'folder-scrapbook-cover.png'}
+        <img className="folder-cover-photo" src={import.meta.env.BASE_URL + 'cardstock-cover-blank.png'}
           alt="" draggable={false} />
       </motion.button>
 

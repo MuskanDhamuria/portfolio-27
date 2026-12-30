@@ -291,14 +291,14 @@ export function App() {
         }}
         animate={{
           scale: stageScale,
-          rotateX: focus === 'desk' ? 3 - mouseTilt.y * 0.55 : 0,
+          rotateX: focus === 'desk' ? 12 - mouseTilt.y * 0.55 : 0,
           rotateY: focus === 'desk' ? mouseTilt.x * 0.65 : 0,
         }}
         transition={{ type: 'spring', stiffness: 120, damping: 20 }}
       >
         {/* LEFT: UNIFIED DRAGGABLE CLOSED-LOOP LANYARD + KITTY CHARM + ID BADGE */}
         <DeskDraggable
-          className="absolute top-[299px] left-[63px] z-30"
+          className="absolute top-[322px] left-[108px] z-[31]"
           baseRotate={-16}
           dragRotate={4}
         >
@@ -317,7 +317,7 @@ export function App() {
 
         {/* CENTER: DRAGGABLE LAPTOP WITH STICKERS */}
         <DeskDraggable
-          className="absolute left-[212px] top-[98px] w-[636px] h-[440px] z-10"
+          className="absolute left-[212px] top-[88px] w-[636px] h-[440px] z-10 desk-laptop-rest"
           baseRotate={-6}
           dragRotate={1.8}
           onTap={openLaptop}
@@ -342,7 +342,7 @@ export function App() {
 
         {/* CENTER FOREGROUND: DRAGGABLE PINK PORT FOLIO FOLDER resting on top of the laptop */}
         <DeskDraggable
-          className="absolute left-[242px] top-[152px] z-30"
+          className="absolute left-[251px] top-[146px] z-30 desk-folder-rest"
           baseRotate={-3.5}
           dragRotate={4}
           disabled={folderOpen}
@@ -361,7 +361,7 @@ export function App() {
 
         {/* TOP RIGHT: DRAGGABLE ICED COFFEE ON WOODEN COASTER */}
         <DeskDraggable
-          className="absolute top-[12px] right-[88px] z-10"
+          className="absolute top-[30px] right-[83px] z-10"
           baseRotate={0}
           dragRotate={6}
         >
@@ -379,7 +379,7 @@ export function App() {
 
         {/* RIGHT FOREGROUND: DRAGGABLE SMARTPHONE resting on bottom-right of tools note */}
         <DeskDraggable
-          className="absolute top-[270px] right-[48px] z-30"
+          className="absolute top-[259px] right-[65px] z-30"
           baseRotate={4}
           dragRotate={-6}
         >
